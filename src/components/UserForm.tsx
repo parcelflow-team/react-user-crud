@@ -3,7 +3,7 @@ import type { User, UserForm as UserFormData } from "../types/user";
 
 interface UserFormProps {
   editingUser: User | null;
-  onSubmit: (data: UserFormData) => Promise<void>;
+  onSubmit: (data: UserFormData) => Promise<boolean>;
   onCancelEdit: () => void;
 }
 
@@ -52,13 +52,13 @@ export function UserForm({ editingUser, onSubmit, onCancelEdit }: UserFormProps)
 
     setIsSubmitting(true);
     try {
-      await onSubmit({
+      const success = await onSubmit({
         name: name.trim(),
         email: email.trim(),
         phone: phone.trim(),
         city: city.trim(),
       });
-      if (!editingUser) {
+      if (success && !editingUser) {
         setName("");
         setEmail("");
         setPhone("");

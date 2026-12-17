@@ -52,26 +52,28 @@ export function App() {
     };
   }, []);
 
-  async function handleFormSubmit(data: UserFormData) {
-    try {
-      if (editingUser) {
-        const updated = await updateUser(editingUser.id, data);
-        setUsers((prev) =>
-          prev.map((u) => (u.id === editingUser.id ? { ...updated, id: editingUser.id } : u))
-        );
-        setEditingUser(null);
-        showToast("User updated successfully", "success");
-      } else {
-        const created = await createUser(data);
-        const uniqueUser: User = { ...created, id: Date.now() };
-        setUsers((prev) => [uniqueUser, ...prev]);
-        showToast("User created successfully", "success");
-      }
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to save user";
-      showToast(message, "error");
+ async function handleFormSubmit(data: UserFormData): Promise<boolean> {
+  try {
+    if (editingUser) {
+      const updated = await updateUser(editingUser.id, data);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === editingUser.id ? { ...updated, id: editingUser.id } : u))
+      );
+      setEditingUser(null);
+      showToast("User updated successfully", "success");
+    } else {
+      const created = await createUser(data);
+      const uniqueUser: User = { ...created, id: Date.now() };
+      setUsers((prev) => [uniqueUser, ...prev]);
+      showToast("User created successfully", "success");
     }
+    return true;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to save user";
+    showToast(message, "error");
+    return false;
   }
+}
 
   async function handleDelete(id: number) {
     try {
