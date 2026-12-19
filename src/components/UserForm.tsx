@@ -69,12 +69,17 @@ export function UserForm({ editingUser, onSubmit, onCancelEdit }: UserFormProps)
     }
   }
 
-  return (
-    <form className="user-form" onSubmit={handleSubmit} noValidate>
-      <h2>{editingUser ? "Edit User" : "Add New User"}</h2>
+  const inputClass =
+    "px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-2 focus:outline-blue-600 focus:border-transparent";
 
-      <div className="form-grid">
-        <div className="form-field">
+  return (
+    <form className="bg-white p-5 rounded-xl shadow-sm mb-6" onSubmit={handleSubmit} noValidate>
+      <h2 className="text-lg font-semibold mb-4">
+        {editingUser ? "Edit User" : "Add New User"}
+      </h2>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="flex flex-col gap-1">
           <label htmlFor="name">Name</label>
           <input
             id="name"
@@ -82,11 +87,12 @@ export function UserForm({ editingUser, onSubmit, onCancelEdit }: UserFormProps)
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Leanne Graham"
+            className={inputClass}
           />
-          {errors.name && <span className="field-error">{errors.name}</span>}
+          {errors.name && <span className="text-red-600 text-xs">{errors.name}</span>}
         </div>
 
-        <div className="form-field">
+        <div className="flex flex-col gap-1">
           <label htmlFor="email">Email</label>
           <input
             id="email"
@@ -94,11 +100,12 @@ export function UserForm({ editingUser, onSubmit, onCancelEdit }: UserFormProps)
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="e.g. name@example.com"
+            className={inputClass}
           />
-          {errors.email && <span className="field-error">{errors.email}</span>}
+          {errors.email && <span className="text-red-600 text-xs">{errors.email}</span>}
         </div>
 
-        <div className="form-field">
+        <div className="flex flex-col gap-1">
           <label htmlFor="phone">Phone</label>
           <input
             id="phone"
@@ -106,11 +113,12 @@ export function UserForm({ editingUser, onSubmit, onCancelEdit }: UserFormProps)
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="e.g. 079-123-4567"
+            className={inputClass}
           />
-          {errors.phone && <span className="field-error">{errors.phone}</span>}
+          {errors.phone && <span className="text-red-600 text-xs">{errors.phone}</span>}
         </div>
 
-        <div className="form-field">
+        <div className="flex flex-col gap-1">
           <label htmlFor="city">City</label>
           <input
             id="city"
@@ -118,17 +126,27 @@ export function UserForm({ editingUser, onSubmit, onCancelEdit }: UserFormProps)
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="e.g. Amman"
+            className={inputClass}
           />
-          {errors.city && <span className="field-error">{errors.city}</span>}
+          {errors.city && <span className="text-red-600 text-xs">{errors.city}</span>}
         </div>
       </div>
 
-      <div className="form-actions">
-        <button type="submit" disabled={isSubmitting}>
+      <div className="flex items-center gap-2 mt-3">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="px-3.5 py-2 rounded-md bg-blue-600 text-white cursor-pointer hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
           {isSubmitting ? "Saving..." : editingUser ? "Update User" : "Add User"}
         </button>
         {editingUser && (
-          <button type="button" className="btn-secondary" disabled={isSubmitting} onClick={onCancelEdit}>
+          <button
+            type="button"
+            className="px-3.5 py-2 rounded-md bg-gray-500 text-white cursor-pointer hover:bg-gray-600 disabled:opacity-60 disabled:cursor-not-allowed"
+            disabled={isSubmitting}
+            onClick={onCancelEdit}
+          >
             Cancel
           </button>
         )}

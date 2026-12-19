@@ -9,13 +9,12 @@ interface UserListProps {
 
 export function UserList({ users, onEdit, onDelete }: UserListProps) {
   if (users.length === 0) {
-    return <p className="empty">No users match your search</p>;
+    return <p className="text-center text-gray-500 p-5">No users match your search</p>;
   }
 
   return (
-    <div className="user-grid">
-      {users.map((user) => 
-      (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {users.map((user) => (
         <UserCard
           key={user.id}
           user={user}

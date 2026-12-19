@@ -3,7 +3,6 @@ import { createUser, deleteUser, getUsers, updateUser } from "./api/usersApi";
 import { UserForm } from "./components/UserForm";
 import { UserList } from "./components/UserList";
 import type { User, UserForm as UserFormData } from "./types/user";
-import "./App.css";
 
 interface ToastState {
   message: string;
@@ -52,28 +51,28 @@ export function App() {
     };
   }, []);
 
- async function handleFormSubmit(data: UserFormData): Promise<boolean> {
-  try {
-    if (editingUser) {
-      const updated = await updateUser(editingUser.id, data);
-      setUsers((prev) =>
-        prev.map((u) => (u.id === editingUser.id ? { ...updated, id: editingUser.id } : u))
-      );
-      setEditingUser(null);
-      showToast("User updated successfully", "success");
-    } else {
-      const created = await createUser(data);
-      const uniqueUser: User = { ...created, id: Date.now() };
-      setUsers((prev) => [uniqueUser, ...prev]);
-      showToast("User created successfully", "success");
+  async function handleFormSubmit(data: UserFormData): Promise<boolean> {
+    try {
+      if (editingUser) {
+        const updated = await updateUser(editingUser.id, data);
+        setUsers((prev) =>
+          prev.map((u) => (u.id === editingUser.id ? { ...updated, id: editingUser.id } : u))
+        );
+        setEditingUser(null);
+        showToast("User updated successfully", "success");
+      } else {
+        const created = await createUser(data);
+        const uniqueUser: User = { ...created, id: Date.now() };
+        setUsers((prev) => [uniqueUser, ...prev]);
+        showToast("User created successfully", "success");
+      }
+      return true;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to save user";
+      showToast(message, "error");
+      return false;
     }
-    return true;
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to save user";
-    showToast(message, "error");
-    return false;
   }
-}
 
   async function handleDelete(id: number) {
     try {
@@ -97,10 +96,10 @@ export function App() {
   });
 
   return (
-    <div className="container">
-      <header className="header">
-        <h1>Users Directory ({users.length})</h1>
-        <div className="search-box">
+    <div className="min-h-screen max-w-5xl mx-auto p-5">
+      <header className="flex justify-between items-center mb-5 gap-3 flex-wrap">
+        <h1 className="text-2xl font-bold">Users Directory ({users.length})</h1>
+        <div>
           <label htmlFor="search" className="sr-only">Search users</label>
           <input
             id="search"
@@ -108,13 +107,16 @@ export function App() {
             placeholder="Search by name, email, or city..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            className="w-[280px] max-w-full border border-gray-300 rounded-md px-3 py-2 bg-white focus:outline-2 focus:outline-blue-600 focus:border-transparent"
           />
         </div>
       </header>
 
       {toast && (
         <div
-          className={`toast ${toast.type === "error" ? "toast-error" : ""}`}
+          className={`text-white px-4 py-2.5 rounded-lg mb-4 ${
+            toast.type === "error" ? "bg-red-600" : "bg-emerald-500"
+          }`}
           role={toast.type === "error" ? "alert" : "status"}
         >
           {toast.message}
@@ -127,12 +129,18 @@ export function App() {
         onCancelEdit={() => setEditingUser(null)}
       />
 
-      {loading && <p className="status-msg">Loading users...</p>}
+      {loading && <p className="text-center text-gray-500 p-5">Loading users...</p>}
 
       {error && (
-        <div className="error-box">
-          <p>{error}</p>
-          <button type="button" onClick={loadUsers}>Retry</button>
+        <div className="bg-red-100 text-red-800 p-4 rounded-lg text-center">
+          <p className="mb-3">{error}</p>
+          <button
+            type="button"
+            onClick={loadUsers}
+            className="bg-red-600 text-white px-3.5 py-2 rounded-md cursor-pointer hover:bg-red-700"
+          >
+            Retry
+          </button>
         </div>
       )}
 
